@@ -1,0 +1,12 @@
+The drivetrain class houses the functions for the robot's movement. These functions provide powerful capabilities. This page will run through the functions, their arguments/parameters, & use cases.
+
+= Summary = 
+
+{|
+! Function
+| Use
+| Parameter
+| Argument
+|- 
+| aimDrive(double _xVel, double _yVel, double targetAngle, boolean fieldRelative)
+|}
