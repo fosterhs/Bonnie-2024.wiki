@@ -1,0 +1,1 @@
+Welcome to the 2024 documentation for team 8051's robot Bonnie. These documents will guide new programmers through the robot's functions, classes, workflows, and getting started with Bonnie. 
