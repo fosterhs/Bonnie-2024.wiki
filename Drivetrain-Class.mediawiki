@@ -5,8 +5,67 @@ The drivetrain class houses the functions for the robot's movement. These functi
 {|
 ! Function
 | Use
-| Parameter
-| Argument
+|-
+| drive(double _xVel, double _yVel, double _angVel, boolean fieldRelative, double centerOfRotationX, double centerOfRotationY): void
+| Drives the robot at a speed in meters/second & rotation speed in degrees/second
+|-
+| resetDriveController(double targetAngle): void
+| Resets the PID controllers for <code>aimDrive()</code> & <code>driveTo()</code>
 |- 
-| aimDrive(double _xVel, double _yVel, double targetAngle, boolean fieldRelative)
+| aimDrive(double _xVel, double _yVel, double targetAngle, boolean fieldRelative): void
+| Drives the robot at a velocity in meters/second & ''to a specified angle'' in degrees
+|-
+| driveTo(double targetX, double targetY, double targetAngle): void
+| Drives the robot to a target position and rotation in meters and angles
+|-
+| atDriveGoal(): boolean
+| Returns if the robot is at the target angle for <code>aimDrive() or driveTo()</code>
+|-
+| setTol(double _posTargetTol, double _angTargetTol): void
+| Sets allowable position and rotation errors for <code>driveTo()</code>, <code>aimDrive()</code>, & <code>followPath</code> in meters and degrees
+|-
+| getAngleDistance(double currAngle, double targetAngle): double
+| Returns shortest distance between two points on a circle; clockwise is + & counterclockwise is -
+|-
+| loadPath(String pathName, double initialXVel, double initialYVel, double initialAngleVel, double initialAngle): void
+| Loads a path for <code>followPath()</code> in units of degrees, meters, and seconds, should be called in <code>robotInit()</code>
+|-
+| resetPathController(int pathIndex): void
+| Resets path controller for <code>followPath()</code>
+|-
+| followPath(int pathIndex): void
+| Follows a specified path, <u>pathIndex</u> is based on Path Planner program
+|-
+| atPathEndpoint(int pathIndex): boolean
+| Returns if the robot has reached the end of the path
+|-
+| updateOdometry(): void
+| Updates robot position on the field
+|-
+| addVisionEstimate(double xSD, double ySD): void
+| Adds vision data to robot position estimate
+|-
+| resetCalibration(): void
+| Clears calibration data
+|-
+| addCalibrationEstimate(): void
+| Calibrates robot position based on Apriltags in sight
+|-
+| pushCalibration(): void
+| Updates robot position based on AprilTags
+|-
+| isCalibrated(): boolean
+| Returns if the robot is calibrated
+|- 
+| getVisionDisconnected(): boolean
+| Returns if vision disconnected
+|-
+| getVisionDisabled(): boolean
+| Returns if vision disabled
+|-
+| toggleVision(): void
+| Turns on and off whether vision data is used for robot position
+|- 
+| getGyroAngle(): double
+| Returns robot angle in degrees based on starting angle; Counterclockwise is +
 |}
